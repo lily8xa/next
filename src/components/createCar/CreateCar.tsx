@@ -24,6 +24,5 @@ export const CreateCar= ()=>{
                     {isSubmitting ? 'Adding...' : 'Add Car'}
                 </button>
             </form>
-
         </div>)
 }
