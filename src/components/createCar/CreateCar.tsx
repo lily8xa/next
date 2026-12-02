@@ -1,13 +1,14 @@
 'use client'
 import {createCar} from "@/app/actions/createCar";
 import {useForm} from "react-hook-form";
-import {CarFormType, carSchema} from "@/lib/schema";
-import {zodResolver} from "@hookform/resolvers/zod";
 import './CreateCar.css'
+import {joiResolver} from "@hookform/resolvers/joi";
+import carValidator from "@/validators/car.validator";
+import {CarType} from "@/models/carType/CarType";
 
 export const CreateCar= ()=>{
-    const {register,handleSubmit,formState:{errors,isSubmitting}}=useForm<CarFormType>({resolver:zodResolver(carSchema)})
-    const onSubmit=async (data:CarFormType)=>{
+    const {register,handleSubmit,formState:{errors,isSubmitting}}=useForm<CarType>({mode:'all',resolver:joiResolver(carValidator)})
+    const onSubmit=async (data:CarType)=>{
         await createCar(data)
     }
     return(
@@ -17,7 +18,7 @@ export const CreateCar= ()=>{
                 {errors.brand && (<p className={'error'}>{errors.brand.message}</p>)}
                 <input className={'input'} type="number"  placeholder={'year'}{...register('year',{ valueAsNumber: true })}/>
                 {errors.year && <p className={'error'}>{errors.year.message}</p>}
-                <input className={'input'} type="number" placeholder={'prise'}{...register('price',{ valueAsNumber: true })}/>
+                <input className={'input'} type="number" placeholder={'price'}{...register('price',{ valueAsNumber: true })}/>
                 {errors.price && <p className={'error'}>{errors.price.message}</p>}
                 <button type="submit" disabled={isSubmitting}>
                     {isSubmitting ? 'Adding...' : 'Add Car'}

@@ -1,15 +1,16 @@
 'use server'
-import {CarFormType, carSchema} from "@/lib/schema";
 import {postCar} from "@/servises/api.servise";
 import {redirect} from "next/navigation";
 import {revalidatePath} from "next/cache";
+import carValidator from "@/validators/car.validator";
+import {CarType} from "@/models/carType/CarType";
 
-export async function createCar(data:CarFormType): Promise<void> {
-    const result=carSchema.safeParse(data);
-    if(!result.success){
-        console.log('error',result.error);
-        return
-    }await postCar(result.data)
+export async function createCar(data:CarType): Promise<void> {
+    const {error,value}=carValidator.validate(data);
+    if (error) {
+        console.log('error', error);
+        return;
+    }await postCar(value)
     revalidatePath('/cars')
     redirect('/cars')
 }
